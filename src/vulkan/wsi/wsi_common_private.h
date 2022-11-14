@@ -91,6 +91,7 @@ struct wsi_image_info {
 #ifdef __TERMUX__
    struct AHardwareBuffer_Desc *ahardware_buffer_desc;
 #endif
+   VkColorSpaceKHR color_space;
 
    enum wsi_image_type image_type;
    bool explicit_sync;
