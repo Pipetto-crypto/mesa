@@ -266,7 +266,7 @@ struct wsi_device {
    WSI_CB(ImportSemaphoreFdKHR);
    WSI_CB(ImportFenceFdKHR);
    WSI_CB(ResetFences);
-   WSI_CB(QueueSubmit);
+   WSI_CB(QueueSubmit2);
    WSI_CB(SetDebugUtilsObjectNameEXT);
    WSI_CB(WaitForFences);
    WSI_CB(MapMemory);
