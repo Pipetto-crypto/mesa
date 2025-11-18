@@ -2868,6 +2868,7 @@ _wsi_display_queue_next(struct wsi_swapchain *drv_chain)
       if (ret != -EACCES) {
          connector->active = false;
          image->state = WSI_IMAGE_IDLE;
+         wsi_display_debug("drm_atomic_commit error: %s\n", strerror(-ret));
          wsi_display_surface_error(chain, VK_ERROR_SURFACE_LOST_KHR);
          return VK_ERROR_SURFACE_LOST_KHR;
       }
@@ -2875,6 +2876,7 @@ _wsi_display_queue_next(struct wsi_swapchain *drv_chain)
       /* Some other VT is currently active. Sit here waiting for
        * our VT to become active again by polling once a second
        */
+      wsi_display_debug("waiting for VT\n");
       usleep(1000 * 1000);
       connector->active = false;
    }
