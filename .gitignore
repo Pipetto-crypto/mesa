@@ -8,3 +8,9 @@
 .venv/
 *.patch
 *.mda.tar
+
+# Gas Town (added by gt)
+.runtime/
+.claude/
+.beads/
+.logs/
