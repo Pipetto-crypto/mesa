@@ -351,7 +351,7 @@ VkImageUsageFlags
 wsi_caps_get_image_usage(void);
 
 bool
-wsi_instance_supports_google_display_timing(struct vk_instance *instance);
+wsi_instance_supports_google_display_timing(const struct vk_instance *instance);
 
 bool
 wsi_device_supports_explicit_sync(struct wsi_device *device);
