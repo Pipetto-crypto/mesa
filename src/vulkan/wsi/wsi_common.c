@@ -3553,6 +3553,7 @@ wsi_configure_buffer_image(UNUSED const struct wsi_swapchain *chain,
    assert(util_is_power_of_two_nonzero(size_align));
 
    info->create.usage |= VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+   info->usage2.usage |= VK_IMAGE_USAGE_2_TRANSFER_SRC_BIT_KHR;
    info->wsi.blit_src = true;
 
    const uint32_t cpp = vk_format_get_blocksize(pCreateInfo->imageFormat);
@@ -3578,6 +3579,7 @@ wsi_configure_image_blit_image(UNUSED const struct wsi_swapchain *chain,
                                struct wsi_image_info *info)
 {
    info->create.usage |= VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+   info->usage2.usage |= VK_IMAGE_USAGE_2_TRANSFER_SRC_BIT_KHR;
    info->wsi.blit_src = true;
    info->finish_create = wsi_finish_create_blit_context;
 }
