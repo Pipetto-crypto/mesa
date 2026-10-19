@@ -1152,6 +1152,22 @@ unwrap_device_object(VkObjectType objectType,
 }
 
 VKAPI_ATTR VkResult VKAPI_CALL
+wrapper_SetDebugUtilsObjectNameEXT(VkDevice _device,
+                                   const VkDebugUtilsObjectNameInfoEXT *pNameInfo)
+{
+   VK_FROM_HANDLE(wrapper_device, device, _device);
+
+   if (device->dispatch_table.SetDebugUtilsObjectNameEXT == NULL)
+      return VK_SUCCESS;
+
+   VkDebugUtilsObjectNameInfoEXT name_info = *pNameInfo;
+   name_info.objectHandle = unwrap_device_object(pNameInfo->objectType,
+                                                 pNameInfo->objectHandle);
+   return device->dispatch_table.SetDebugUtilsObjectNameEXT(device->dispatch_handle,
+                                                            &name_info);
+}
+
+VKAPI_ATTR VkResult VKAPI_CALL
 wrapper_SetPrivateData(VkDevice _device, VkObjectType objectType,
                        uint64_t objectHandle,
                        VkPrivateDataSlot privateDataSlot,
