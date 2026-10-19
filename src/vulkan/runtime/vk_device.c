@@ -162,6 +162,8 @@ vk_device_init(struct vk_device *device,
                const VkDeviceCreateInfo *pCreateInfo,
                const VkAllocationCallbacks *alloc)
 {
+	VkResult result;
+	
    memset(device, 0, sizeof(*device));
    vk_object_base_init(device, &device->base, VK_OBJECT_TYPE_DEVICE);
    if (alloc != NULL)

@@ -50,6 +50,24 @@ RENAMED_FEATURES = {
     ('CooperativeMatrixFeaturesNV', 'cooperativeMatrixRobustBufferAccess'): 'cooperativeMatrixRobustBufferAccessNV',
 
     ('DeviceGeneratedCommandsFeaturesNV', 'deviceGeneratedCommands'): 'deviceGeneratedCommandsNV',
+
+    ("OpacityMicromapFeaturesEXT", "micromap"): "micromapEXT",
+
+    ("FaultFeaturesEXT", "deviceFault"): "deviceFaultEXT",
+    ("FaultFeaturesEXT", "deviceFaultVendorBinary"): "deviceFaultVendorBinaryEXT",
+
+    ("RayTracingInvocationReorderFeaturesNV",
+     "rayTracingInvocationReorder"): "rayTracingInvocationReorderNV",
+
+    ("CooperativeMatrix2FeaturesNV",
+     "cooperativeMatrixReductions"): "cooperativeMatrixReductionsNV",
+
+    ("CooperativeMatrix2FeaturesNV",
+     "cooperativeMatrixConversions"): "cooperativeMatrixConversionsNV",
+
+    ("CooperativeMatrix2FeaturesNV",
+     "cooperativeMatrixPerElementOperations"):
+        "cooperativeMatrixPerElementOperationsNV",    
 }
 
 KNOWN_ALIASES = [

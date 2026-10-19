@@ -441,8 +441,8 @@ wrapper_GetPhysicalDeviceProperties2(VkPhysicalDevice physicalDevice,
    if (api_version > 0)
       pProperties->properties.apiVersion = api_version;
 
-   vk_foreach_struct(prop, pProperties->pNext) {
-      switch (prop->sType) {
+   vk_foreach_struct(sType, prop, pProperties->pNext) {
+      switch (sType) {
       case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT:
       {
          VkPhysicalDeviceMapMemoryPlacedPropertiesEXT *placed_prop =

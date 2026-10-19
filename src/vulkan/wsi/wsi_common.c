@@ -2963,7 +2963,7 @@ wsi_common_queue_present(const struct wsi_device *wsi,
       }
 
       if (wsi->sw || wsi->forcesync)
-	      wsi->WaitForFences(device, 1, &swapchain->fences[image_index],
+	      wsi->WaitForFences(vk_device_to_handle(dev), 1, &swapchain->fences[image_index],
 				 true, ~0ull);
 
       const VkPresentRegionKHR *region = NULL;
